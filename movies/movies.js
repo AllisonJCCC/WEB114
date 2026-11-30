@@ -48,6 +48,7 @@ let currentIndex = 0;
 const imgElement = document.querySelector("#gallery");
 const captionElement = document.querySelector("#caption");
 const headingElement = document.querySelector("#galleryHeading");
+const titleElement = document.querySelector("#title");
 
 //Previous and Next buttons
 const nextButton = document.querySelector("#next");
@@ -82,6 +83,9 @@ function showMovie(index) {
 
   imgElement.alt = movie.alt; 
 // Set the alt text of the image (for accessibility and description)
+
+  titleElement.textContent = movie.title;
+  //Show movie title
 
   captionElement.textContent = movie.alt; 
   // Show description
