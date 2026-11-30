@@ -1,10 +1,8 @@
-// Allison Hanna movies gallery
+//Allison Hanna object movie gallery
 //https://allisonjccc.github.io/WEB114/movies/movies.html
-//see moviesAnnotated.js for a teacher script
 
-"use strict";
+"use strict"
 
-// Step 1: Create an initial person object with some default values
 const movies = [
   {
     src: "dark.webp",
@@ -23,83 +21,170 @@ const movies = [
   }
 ];
 
-// 2. STATE (TRACK POSITION)
-let currentIndex = 0;
 
-// 3. SELECT ELEMENTS
-// Image gallery placeholders
-// // These connect JavaScript to HTML elements
+
+/* COMMON CHALLENGES:
+- Missing commas
+- Confusing [] vs {}
+
+Extension:
+- Add a 4th movie to the array
+*/
+
+// STATE (TRACK POSITION)
+let currentIndex = 0;
+// Keeps track of which movie is currently displayed
+
+/*  PROMPT:
+"What does 0 represent?"
+- Students think arrays start at 1
+
+ EXTENSION:
+- Start at a random movie:
+  currentIndex = Math.floor(Math.random() * movies.length);
+*/
+
+// SELECT DOM ELEMENTS
 const imgElement = document.querySelector("#gallery");
 const captionElement = document.querySelector("#caption");
-const headingElement = document.querySelector("#gallery-heading");
+const headingElement = document.querySelector("#galleryHeading");
 
 //Previous and Next buttons
 const nextButton = document.querySelector("#next");
 const prevButton = document.querySelector("#prev");
 
-// 4. DISPLAY FUNCTION
+/*
+ PROMPT:
+"What happens if this ID doesn't match HTML?"
+
+ COMMON CHALLENGES:
+- Typos
+- Missing #
+- Script not using defer
+
+ EXTENSION:
+- Add a new element in HTML for movie title
+  Then select it here:
+  const titleElement = document.querySelector("#title");
+*/
+
+
+
+// DISPLAY FUNCTION
+
 
 function showMovie(index) {
   const movie = movies[index]; 
 // Get the movie object at the current index from the movies array
 
-imgElement.src = movie.src; 
+  imgElement.src = movie.src; 
 // Set the image source (file path) to the movie's src property
 
-imgElement.alt = movie.alt; 
+  imgElement.alt = movie.alt; 
 // Set the alt text of the image (for accessibility and description)
 
-captionElement.textContent = movie.alt; 
-// Display the movie's description as the caption text on the page
+  captionElement.textContent = movie.alt; 
+  // Show description
 
-headingElement.textContent = `Movie ${index + 1} of ${movies.length}`;
+  headingElement.textContent = `Movie ${index + 1} of ${movies.length}`;
 // Show which movie we are on (add 1 because index starts at 0)
 // Also show the total number of movies using movies.length
 }
 
-// 5. INITIAL DISPLAY
-showMovie(currentIndex);
+/*
+ TEACHER PROMPT:
+"Why store movies[index] in a variable?"
 
-// 6. NEXT BUTTON FUNCTION
+ CHALLENGES:
+- Using movies.src instead of movies[index].src
+- Forgetting parameter
+
+ EXTENSION:
+- Display the movie title:
+  titleElement.textContent = movie.title;
+
+- Challenge students:
+  "Can you show BOTH title and description?"
+*/
+
+
+
+// INITIAL DISPLAY
+
+
+showMovie(currentIndex);
+// Show first movie on load
+
+/*
+PROMPT:
+"What happens if we remove this?"
+
+ COMMON CHALLENGE:
+- Nothing shows → confusion
+*/
+
+
+// NEXT BUTTON FUNCTION
 
 function handleNextClick() {
-  currentIndex++;
-    // Move forward
+  currentIndex++; 
+
 
   if (currentIndex >= movies.length) {
-    currentIndex = 0;
+    currentIndex = 0; 
+   
   }
-    // Loop to beginning
 
-  showMovie(currentIndex);
+  showMovie(currentIndex); 
 }
 
-// 7. PREVIOUS BUTTON FUNCTION
+/*
+ PROMPT:
+"What happens at the end?"
+
+ COMMON CHALLENGES:
+- Off-by-one errors
+- Forgetting reset
+*/
+
+//  PREVIOUS BUTTON FUNCTION
 function handlePrevClick() {
-  currentIndex--;
+  currentIndex--; 
+  // Move backward
 
   if (currentIndex < 0) {
-    currentIndex = movies.length - 1;
+    currentIndex = movies.length - 1; 
+    // Jump to last movie
   }
 
-  showMovie(currentIndex);
+  showMovie(currentIndex); 
 }
 
-// 8. EVENT LISTENERS
+/*
+ PROMPT:
+"Why movies.length - 1?"
+
+ COMMON CHALLENGES:
+- Using movies.length (breaks app)
+
+*/
+
+
+
+// EVENT LISTENERS
 nextButton.addEventListener("click", handleNextClick);
 prevButton.addEventListener("click", handlePrevClick);
 
 /*
+ PROMPT:
+"What does this do in plain English?"
+
+ COMMON CHALLENGES:
+- Writing handleNextClick() instead of passing function-- handleNextClick()- runs immediately-- no () means when clicked
+- Forgetting "click"
+
  EXTENSION:
 - Add keyboard controls:
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") handleNextClick();
-    if (e.key === "ArrowLeft") handlePrevClick();
-  });
-*/
-
-
-//  BONUS EXTENSION (ADVANCED)
 
 /*
  SLIDESHOW MODE:

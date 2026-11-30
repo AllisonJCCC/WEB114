@@ -12,6 +12,7 @@ img {
   object-fit: cover;
   border: 4px solid white;
   border-radius: 10px;
+  margin-bottom:5px;
 }
 
 button {
@@ -19,3 +20,11 @@ button {
   margin: 5px;
   cursor: pointer;
 }
+
+h2{
+  background-color: #d3af38;
+  color:#000;
+  font-weight: bold;
+  width:30vw;
+  margin:0 auto;
+ }
