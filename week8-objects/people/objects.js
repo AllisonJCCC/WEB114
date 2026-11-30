@@ -43,7 +43,7 @@ function showPersonInfo(personObject){
   colorForm.textContent = personObject.favoriteColor;
 }
 
-  //Step 4: Call the function to display the default person when the page loads
+// 4: Call the function to display the default person when the page loads
 // This displays the original "Andrew Gregor" info
   showPersonInfo(person);
 
@@ -76,7 +76,7 @@ function showPersonInfo(personObject){
  greeting.textContent = `Hello! My name is ${newPerson.fname} ${newPerson.lname} and I live in ${newPerson.city}. My favorite color is ${newPerson.favoriteColor}`;
   greeting.style.backgroundColor = "#e5e5b5";
 
- // Step 10: Reset the form so it's ready for a new entry
+ // 9: Reset the form so it's ready for a new entry
      /* Reset the form */
     form.reset();
   })
