@@ -17,7 +17,7 @@ const movies = [
   {
     src: "project.webp",
     alt: "A journey through space",
-    title: "Galaxy Quest"
+    title: "Project Hail Mary"
   }
 ];
 
