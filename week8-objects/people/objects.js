@@ -2,10 +2,10 @@
 
  "use strict";
   
- // Step 1: Create an initial person object with some default values
+ // 1: Create an initial person object with some default values
  let person = {
     fname: "Andrew",
-    lname: "Gregor",
+    lname: "Smith",
     age: 26,
     city: "Kansas City",
     favoriteColor: "Green"
